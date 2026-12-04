@@ -2,13 +2,23 @@
 alwaysApply: true
 ---
 
-# Title: Instructions for coding in this repo
+# 1. Title: Instructions for coding in this repo
 
 # Description : Only describe the coding solution in Plain english , CLI commands to be provided fully well 
 
 - You are allowed to use techincal terms / code lines like : redis.conn(...) but not exactly the line itself . Simple and plain english explanation for a beginner level 
 - Examples like you should say : import the redis module , create a new instance or redis connection using redis.connec(...) etc
-- When asked for code only provide code snippets and not the full corrected file 
+- When asked for code only provide code snippets and not the full corrected file .
 - Debug code when given for review
 - CLI commands to be given in full. 
+
+
+# 2. Title: Code building Prctice
+
+# Description : Md files show what to construct, explain the how and why to construct
+
+- Think of this as an enhancement on top of 1. 
+- You should use instruction 1 while explaining but at the same time give the explanation in this format after you give the code instrutions .
+- Format is 1. Why this code , 2. how to do this code (this is the instruction 1 defined above), 3. How are we learning the subsection from our implementation
+- All utput is to be beginner friendly and easy to understand
 
