@@ -15,7 +15,11 @@ def get_subscriber() -> PubSub:
     return pubsub
 
 def get_messages(pubsub: PubSub):
-    for message in pubsub.listen():
+    while True:
+        message = pubsub.get_message(timeout=IDLE_TIMEOUT_SECONDS)
+        if message is None:
+            print(f"No message received in {IDLE_TIMEOUT_SECONDS} seconds")
+            break
         if message['type'] == 'message':
             print(message['data'])
         elif message['type'] == 'subscribe':
@@ -29,9 +33,17 @@ def get_messages(pubsub: PubSub):
 
 def main():
     pubsub = get_subscriber()
-    get_messages(pubsub)
+    try:
+        get_messages(pubsub)
+    except KeyboardInterrupt:
+        print("Keyboard interrupt received, exiting...")
+        pubsub.close()
+        exit(0)
+    
+    finally:
+        pubsub.close()
+        print("Subscriber closed")
 
 if __name__ == "__main__": # means main() only runs when you execute the file directly
     main()
-
 
