@@ -1,0 +1,8 @@
+[project]
+name = "pubsub-learning"
+version = "0.1.0"
+description = "Learning Redis Pub/Sub and Streams"
+requires-python = ">=3.11"
+dependencies = [
+    "redis>=5.0",
+]
